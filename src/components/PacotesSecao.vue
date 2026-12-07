@@ -8,10 +8,9 @@ const link = (nome) => linkWhats('Olá! Vim pelo site da Ímã e tenho interesse
 <template>
   <section id="pacotes" class="pacotes" aria-labelledby="titulo-pacotes">
     <div class="pacotes-cabeca">
-      <h2 id="titulo-pacotes">Pacotes para começar</h2>
+      <h2 id="titulo-pacotes">Pacotes de marketing digital</h2>
       <p>
-        Combinações prontas para começar. O valor é mensal e fechado depois do diagnóstico,
-        de acordo com o tamanho do seu negócio.
+        Combinações de serviços de marketing para quem quer organizar essa frente. Para projetos de design, software ou tecnologia, peça uma proposta pelo formulário.
       </p>
     </div>
 
@@ -39,7 +38,7 @@ const link = (nome) => linkWhats('Olá! Vim pelo site da Ímã e tenho interesse
     </div>
 
     <p class="pacotes-nota">
-      O investimento em anúncios é pago direto ao Meta ou Google e não entra no valor do pacote.
+      Quando houver mídia paga, o investimento em anúncios é feito diretamente nas plataformas e fica separado do valor de gestão.
     </p>
   </section>
 </template>

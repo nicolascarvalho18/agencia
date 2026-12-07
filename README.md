@@ -13,15 +13,18 @@ Abra o endereço que aparecer no terminal (normalmente http://localhost:5173).
 
 ## Gerar a versão para publicar
 ```bash
+npm test
 npm run build
 ```
 Os arquivos prontos ficam na pasta `dist`. O zip já vem com essa pasta gerada.
+
+Os testes Node protegem o catálogo de 274 serviços e os destinos de contato. Consulte `docs/PRODUCTION-CHECKLIST.md` para validações que dependem do domínio e da hospedagem.
 
 ## Onde mudar as coisas
 | O quê | Arquivo |
 |---|---|
 | Telefone, Instagram e e-mail | `src/dados/contato.js` |
-| Os 125 serviços e as áreas | `src/dados/servicos.js` |
+| Os 274 serviços e as áreas | `src/dados/servicos.js` |
 | Pacotes, perguntas frequentes, etapas, diagnóstico | `src/dados/conteudo.js` |
 | Cores, fontes e espaçamentos | `src/assets/style.css` |
 | Cada parte da página | `src/components/` |
@@ -53,13 +56,13 @@ A Vercel funciona do mesmo jeito.
 - Relatório mensal nos pacotes.
 
 ## Segurança
-- **Dependências:** `npm audit` sem vulnerabilidades (Vue 3.5.43, Vite 6.4.4). Rode `npm audit` de vez em quando.
+- **Dependências:** versões fixadas no `package-lock.json`. A última tentativa de `npm audit` não conseguiu consultar o registro npm por indisponibilidade de rede; o estado das advisories permanece pendente de verificação.
 - **Sem segredos no código:** o site não usa senha, chave de API nem banco de dados.
 - **Sem XSS:** todo texto passa pelo Vue, que escapa o conteúdo. Não há `v-html` nem `innerHTML`.
 - **Formulário:** não envia dados para servidor nenhum. Monta a mensagem e abre o WhatsApp. Campos com limite de tamanho.
 - **Links externos** abrem em nova aba com `rel="noopener"`, sem acesso de volta à página.
 - **Fontes no próprio site:** nada é carregado do Google, o que é melhor para a LGPD e para a velocidade.
-- **Content-Security-Policy** no `index.html` gerado pelo build: só scripts, fontes e imagens do próprio site.
+- **Content-Security-Policy** no HTML gerado pelo build e cabeçalhos de segurança configurados para hospedagem estática. Verifique as respostas da hospedagem de produção antes de liberar.
 - **Cabeçalhos de segurança** prontos para Netlify (`public/_headers`) e Vercel (`vercel.json`):
   CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, HSTS e COOP.
 - **Sem source maps** no build, então o código-fonte não fica exposto no site publicado.

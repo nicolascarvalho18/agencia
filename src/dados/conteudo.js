@@ -37,23 +37,23 @@ export const PACOTES = [
 ]
 
 export const DORES = [
-  'Seguidores que curtem, mas nunca chamam',
-  'Anúncio impulsionado que só traz curiosos',
-  'Mensagem que chega de madrugada e fica sem resposta',
-  'Concorrente aparecendo no Google no seu lugar'
+  'Uma marca que ainda não mostra o valor do que a empresa entrega',
+  'Campanhas e conteúdo sem um caminho claro até o cliente',
+  'Tarefas manuais que tomam tempo da equipe',
+  'Sistemas e infraestrutura que limitam o próximo passo'
 ]
 
 export const ETAPAS = [
-  { nome: 'Atrair', texto: 'Anúncios, conteúdo e Google colocando o seu negócio na frente de quem tem interesse de verdade.' },
-  { nome: 'Converter', texto: 'Criativos, textos e páginas que fazem a pessoa parar, entender o que você vende e clicar para chamar.' },
-  { nome: 'Atender', texto: 'Resposta rápida com chatbot e IA, e um funil que não deixa nenhum contato esfriar.' }
+  { nome: 'Entender', texto: 'O contexto da empresa, as pessoas envolvidas e o problema que precisa ser resolvido.' },
+  { nome: 'Desenhar', texto: 'Uma direção clara para a marca, a experiência, o produto ou a operação.' },
+  { nome: 'Construir', texto: 'As entregas acordadas com acompanhamento e conversa direta ao longo do trabalho.' }
 ]
 
 export const PASSOS = [
-  { nome: 'Diagnóstico', texto: 'Uma conversa de 30 minutos para entender o seu negócio e olhar o que você já tem hoje. Sem custo.' },
-  { nome: 'Plano', texto: 'Você recebe uma proposta com os serviços certos para o seu momento, metas e valor fechado.' },
-  { nome: 'Execução', texto: 'A Ímã coloca tudo no ar: conteúdo, anúncios, site ou chatbot, com você aprovando o que importa.' },
-  { nome: 'Resultado', texto: 'Todo mês, um relatório com o que funcionou, o que mudou e o próximo ajuste.' }
+  { nome: 'Contexto', texto: 'Uma conversa para entender a empresa, os objetivos e o que já existe.' },
+  { nome: 'Escopo', texto: 'Uma proposta define entregas, responsabilidades, etapas e investimento antes do início.' },
+  { nome: 'Execução', texto: 'A equipe realiza o trabalho combinado, com pontos de contato para decisões e aprovações.' },
+  { nome: 'Acompanhamento', texto: 'As próximas etapas são alinhadas conforme o escopo e a evolução do projeto.' }
 ]
 
 export const MOTIVOS = [
@@ -63,70 +63,69 @@ export const MOTIVOS = [
 ]
 
 export const PERGUNTAS = [
-  { p: 'Quanto custa?', r: 'Depende dos serviços e do tamanho do seu negócio. Depois do diagnóstico gratuito você recebe uma proposta com valor mensal fechado, sem surpresas.' },
-  { p: 'O dinheiro dos anúncios está incluso?', r: 'Não. A verba dos anúncios é paga direto ao Meta, Google ou TikTok, no seu cartão. Assim você tem controle total do que é investido. A Ímã cobra pela gestão das campanhas.' },
-  { p: 'Em quanto tempo vejo resultado?', r: 'Anúncios costumam trazer os primeiros contatos nas primeiras semanas. Redes sociais e SEO são construção: os resultados aparecem de forma consistente a partir do segundo ou terceiro mês.' },
-  { p: 'Preciso ter site para começar?', r: 'Não. Dá para começar com Instagram, Google e WhatsApp. Se fizer sentido para o seu negócio, a página ou o site entram depois.' },
-  { p: 'Vocês atendem empresas de outras cidades?', r: 'Sim. Todo o atendimento pode ser feito on-line, com reuniões por vídeo e conversa pelo WhatsApp.' },
-  { p: 'Tenho que assinar contrato longo?', r: 'O trabalho é mensal, com contrato simples que explica o que está incluído. Os detalhes de prazo ficam combinados na proposta.' }
+  { p: 'Como é definido o investimento?', r: 'O investimento depende das entregas, do escopo e do prazo. A proposta descreve o que está incluído antes do início do trabalho.' },
+  { p: 'A verba de anúncios está incluída?', r: 'Quando o projeto envolve mídia paga, a verba é combinada separadamente e paga à plataforma de anúncios. A proposta esclarece os custos de gestão e de mídia.' },
+  { p: 'Qual é o prazo de um projeto?', r: 'O prazo depende do escopo, das integrações e das aprovações necessárias. As etapas e datas são alinhadas na proposta.' },
+  { p: 'Posso contratar só uma entrega?', r: 'Sim. Você pode conversar sobre um serviço específico ou combinar várias frentes, conforme a necessidade do projeto.' },
+  { p: 'Vocês atendem empresas de outras cidades?', r: 'Sim. A Ímã está na Baixada Santista e pode atender projetos remotamente em outras regiões.' },
+  { p: 'Como funciona a contratação?', r: 'Antes do início, a proposta define escopo, entregas, responsabilidades, investimento e condições do trabalho.' },
+  { p: 'Vocês desenvolvem aplicativos e sistemas?', r: 'Sim. A Ímã pode desenvolver sites, aplicativos, sistemas e integrações sob proposta, conforme os requisitos e o escopo definido.' },
+  { p: 'Como funciona a manutenção de um sistema?', r: 'A sustentação é definida conforme as necessidades do produto e descrita na proposta, incluindo as entregas e responsabilidades acordadas.' },
+  { p: 'Quem fica com o código-fonte do projeto?', r: 'Os direitos, acessos e entregáveis são definidos no contrato e na proposta de cada projeto.' }
 ]
 
 export const FAIXA = [
-  'Mais mensagens no WhatsApp', 'Meta Ads', 'Google Ads', 'Reels que prendem', 'Landing pages',
-  'Chatbot com IA', 'SEO local', 'Funis de venda', 'Remarketing', 'TikTok Ads'
+  'Marketing e crescimento', 'Branding e design', 'Desenvolvimento de software', 'Aplicativos e sistemas',
+  'Inteligência artificial', 'Automação de processos', 'Dados e indicadores', 'Infraestrutura e segurança'
 ]
 
 export const DIAGNOSTICO = {
   perguntas: [
     {
       campo: 'negocio',
-      titulo: 'Qual é o seu tipo de negócio?',
+      titulo: 'O que melhor descreve a sua empresa?',
       opcoes: [
-        ['loja', 'Comércio ou loja física'],
-        ['clinica', 'Clínica ou consultório'],
-        ['restaurante', 'Restaurante ou delivery'],
-        ['servico', 'Prestador de serviço'],
-        ['online', 'Loja online']
+        ['comercio', 'Comércio ou negócio local'],
+        ['servicos', 'Empresa de serviços'],
+        ['saude', 'Clínica ou negócio de saúde'],
+        ['digital', 'Produto digital ou software'],
+        ['operacao', 'Empresa com operação ou equipe interna']
       ]
     },
     {
       campo: 'momento',
-      titulo: 'Como está o seu marketing hoje?',
+      titulo: 'Em que momento está o projeto?',
       opcoes: [
-        ['zero', 'Começando do zero no digital'],
-        ['parado', 'Tenho redes, mas posto sem constância'],
-        ['naovende', 'Posto, mas não vira venda'],
-        ['escalar', 'Já vendo e quero crescer mais']
+        ['ideia', 'Ainda estou definindo a ideia'],
+        ['inicio', 'Quero tirar do papel'],
+        ['evolucao', 'Já existe e precisa evoluir'],
+        ['escala', 'Precisa acompanhar o crescimento']
       ]
     },
     {
       campo: 'objetivo',
-      titulo: 'O que você mais quer agora?',
+      titulo: 'Qual é a prioridade principal?',
       opcoes: [
-        ['google', 'Ser encontrado no Google'],
-        ['whatsapp', 'Receber mais mensagens no WhatsApp'],
-        ['marca', 'Ter uma marca mais profissional'],
-        ['automatizar', 'Automatizar o atendimento']
+        ['growth', 'Atrair clientes e crescer'],
+        ['creative', 'Fortalecer a marca e a comunicação'],
+        ['development', 'Criar um site, aplicativo ou sistema'],
+        ['intelligence', 'Aplicar IA, automação ou dados'],
+        ['technology', 'Cuidar de infraestrutura, segurança ou suporte']
       ]
     }
   ],
   areasPorObjetivo: {
-    google: ['SEO e presença no Google', 'Sites e landing pages'],
-    whatsapp: ['Tráfego pago', 'Automação e inteligência artificial'],
-    marca: ['Marca e criativos', 'Redes sociais e influência'],
-    automatizar: ['Automação e inteligência artificial', 'Funis e geração de leads']
+    growth: ['Ímã Growth — Marketing e crescimento'],
+    creative: ['Ímã Creative — Design e comunicação'],
+    development: ['Ímã Development — Engenharia e produtos digitais'],
+    intelligence: ['Ímã Intelligence — Inteligência artificial e dados'],
+    technology: ['Ímã Technology — Infraestrutura, segurança e sustentação']
   },
   areaPorNegocio: {
-    loja: 'SEO e presença no Google',
-    clinica: 'SEO e presença no Google',
-    restaurante: 'Vídeo e conteúdo',
-    servico: 'Redes sociais e influência',
-    online: 'Sites e landing pages'
-  },
-  pacotePorMomento: {
-    zero: ['Presença', 'Primeiro é preciso aparecer com constância e passar confiança. Com a base pronta, os anúncios rendem muito mais.'],
-    parado: ['Presença', 'Você já tem o canal. Falta frequência e estratégia para o perfil trabalhar por você.'],
-    naovende: ['Crescimento', 'O conteúdo existe, mas não chega em quem compra. Anúncios bem feitos levam as pessoas certas até o seu WhatsApp.'],
-    escalar: ['Escala', 'Você já vende. Agora vale automatizar o atendimento e organizar o funil para crescer sem perder clientes no caminho.']
+    comercio: 'Ímã Growth — Marketing e crescimento',
+    servicos: 'Ímã Growth — Marketing e crescimento',
+    saude: 'Ímã Creative — Design e comunicação',
+    digital: 'Ímã Development — Engenharia e produtos digitais',
+    operacao: 'Ímã Technology — Infraestrutura, segurança e sustentação'
   }
 }

@@ -1,50 +1,56 @@
 <script setup>
-import { reactive, ref } from 'vue'
+import { reactive, ref, computed } from 'vue'
 import { AREAS } from '../dados/servicos.js'
 import { CONTATO, linkWhats, linkInstagram, linkTelefone, linkEmail } from '../dados/contato.js'
 
-const opcoes = [
-  'Quero a análise gratuita',
-  'Ainda não sei, quero um diagnóstico',
-  'Pacote Presença',
-  'Pacote Crescimento',
-  'Pacote Escala',
-  ...AREAS.map((a) => a.nome),
-  'Outro serviço'
-]
-
-const form = reactive({ nome: '', negocio: '', servico: opcoes[0] })
+const form = reactive({ nome: '', empresa: '', area: '', servico: '', descricao: '', orcamento: '', prazo: '' })
+const areasServico = computed(() => AREAS.filter((area) => area.nome === form.area))
 const erro = ref(false)
 const tentou = ref(false)
 const linkReserva = ref('')
 const nomeRef = ref(null)
-const negocioRef = ref(null)
+const empresaRef = ref(null)
 
 function enviar() {
   tentou.value = true
   const nome = form.nome.trim()
-  const negocio = form.negocio.trim()
-  if (!nome || !negocio) {
+  const empresa = form.empresa.trim()
+  if (!nome || !empresa) {
     erro.value = true
-    ;(nome ? negocioRef : nomeRef).value.focus()
+    ;(nome ? empresaRef : nomeRef).value.focus()
     return
   }
+
   erro.value = false
-  const destino = linkWhats(
-    'Olá! Meu nome é ' + nome + ', do negócio ' + negocio + '.\n' +
-    'Tenho interesse em: ' + form.servico + '.'
-  )
+  const linhas = [
+    `Olá! Meu nome é ${nome}, da empresa ${empresa}.`,
+    `Área de interesse: ${form.area || 'a definir'}.`,
+    `Serviço desejado: ${form.servico || 'a definir'}.`,
+  ]
+  if (form.descricao.trim()) linhas.push(`Sobre o projeto: ${form.descricao.trim()}`)
+  if (form.orcamento.trim()) linhas.push(`Orçamento estimado: ${form.orcamento.trim()}`)
+  if (form.prazo.trim()) linhas.push(`Prazo desejado: ${form.prazo.trim()}`)
+  const destino = linkWhats(linhas.join('\n'))
   const aberta = window.open(destino, '_blank')
   if (aberta) aberta.opener = null
   linkReserva.value = aberta ? '' : destino
+}
+
+function ajustarArea() {
+  const area = AREAS.find((item) => item.nome === form.area)
+  if (area && form.servico && !area.itens.includes(form.servico)) form.servico = ''
+}
+
+function limparErro() {
+  if (form.nome.trim() && form.empresa.trim()) erro.value = false
 }
 </script>
 
 <template>
   <section id="contato" class="contato" aria-labelledby="titulo-contato">
     <div class="contato-texto">
-      <h2 id="titulo-contato">Vamos atrair seus próximos clientes?</h2>
-      <p>Conte um pouco sobre o seu negócio e receba a análise gratuita. A mensagem abre direto no WhatsApp da Ímã.</p>
+      <h2 id="titulo-contato">Vamos conversar sobre o seu projeto?</h2>
+      <p>Conte o seu desafio e descubra como podemos ajudar com marketing, design, desenvolvimento ou tecnologia.</p>
 
       <ul class="canais">
         <li>
@@ -88,32 +94,60 @@ function enviar() {
           maxlength="80"
           autocomplete="name"
           required
+          @input="limparErro"
           :aria-invalid="tentou && !form.nome.trim() ? 'true' : 'false'"
+          :aria-describedby="tentou && !form.nome.trim() ? 'form-erro' : undefined"
         >
       </label>
       <label>
-        <span>Nome do negócio</span>
+        <span>Empresa</span>
         <input
-          ref="negocioRef"
-          v-model="form.negocio"
-          name="negocio"
+          ref="empresaRef"
+          v-model="form.empresa"
+          name="empresa"
           type="text"
           maxlength="100"
           autocomplete="organization"
           required
-          :aria-invalid="tentou && !form.negocio.trim() ? 'true' : 'false'"
+          @input="limparErro"
+          :aria-invalid="tentou && !form.empresa.trim() ? 'true' : 'false'"
+          :aria-describedby="tentou && !form.empresa.trim() ? 'form-erro' : undefined"
         >
       </label>
       <label>
-        <span>O que você precisa?</span>
-        <select v-model="form.servico" name="servico">
-          <option v-for="o in opcoes" :key="o">{{ o }}</option>
+        <span>Área de interesse</span>
+        <select v-model="form.area" name="area" @change="ajustarArea">
+          <option value="">Ainda estou definindo</option>
+          <option v-for="area in AREAS" :key="area.nome" :value="area.nome">{{ area.nome }}</option>
         </select>
       </label>
-      <p v-if="erro" class="form-erro" role="alert">Preencha seu nome e o nome do negócio para continuar.</p>
-      <button class="botao botao-polo" type="submit">Quero minha análise gratuita</button>
-      <p class="form-privacidade">Seus dados são usados só para responder o seu contato.</p>
-      <p v-if="linkReserva" class="form-link">
+      <label>
+        <span>Serviço desejado</span>
+        <select v-model="form.servico" name="servico" :disabled="!form.area">
+          <option value="">{{ form.area ? 'Ainda estou definindo' : 'Selecione uma área acima para ver os serviços' }}</option>
+          <optgroup v-for="area in areasServico" :key="area.nome" :label="area.nome">
+            <option v-for="servico in area.itens" :key="`${area.nome}-${servico}`" :value="servico">{{ servico }}</option>
+          </optgroup>
+        </select>
+      </label>
+      <label class="form-largo">
+        <span>Conte um pouco sobre o projeto</span>
+        <textarea v-model="form.descricao" name="descricao" rows="4" maxlength="1200" placeholder="O que você quer resolver ou construir?"></textarea>
+      </label>
+      <div class="form-dupla form-largo">
+        <label>
+          <span>Orçamento estimado <small>(opcional)</small></span>
+          <input v-model="form.orcamento" name="orcamento" type="text" maxlength="80" placeholder="Se já tiver uma faixa em mente">
+        </label>
+        <label>
+          <span>Prazo desejado <small>(opcional)</small></span>
+          <input v-model="form.prazo" name="prazo" type="text" maxlength="80" placeholder="Ex.: próximo trimestre">
+        </label>
+      </div>
+      <p v-if="erro" id="form-erro" class="form-erro" role="alert">Preencha seu nome e o nome da empresa para continuar.</p>
+      <button class="botao botao-polo form-largo" type="submit">Enviar pedido pelo WhatsApp</button>
+      <p class="form-privacidade form-largo">O formulário prepara uma mensagem para abrir no WhatsApp da Ímã. Seus dados não são enviados antes de você abrir a conversa.</p>
+      <p v-if="linkReserva" class="form-link form-largo">
         Se o WhatsApp não abriu, <a :href="linkReserva" target="_blank" rel="noopener">toque aqui para abrir a conversa</a>.
       </p>
     </form>

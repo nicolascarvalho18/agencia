@@ -8,7 +8,7 @@ const link = linkWhats()
 function atualizar() {
   const hero = document.getElementById('inicio')
   const passou = window.scrollY > (hero ? hero.offsetHeight * 0.7 : 300)
-  const temBotaoProprio = ['contato', 'diagnostico']
+  const temBotaoProprio = ['contato', 'diagnostico', 'processo']
     .map((id) => document.getElementById(id))
     .filter(Boolean)
     .some((el) => {

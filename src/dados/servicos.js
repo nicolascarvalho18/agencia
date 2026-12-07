@@ -1,4 +1,4 @@
-export const AREAS = [
+const AREAS_ORIGINAIS = [
   {
     "nome": "Tráfego pago",
     "resumo": "Anúncios que colocam o seu negócio na frente de quem está pronto para comprar.",
@@ -184,4 +184,100 @@ export const AREAS = [
       "Análise de ROI e ROAS"
     ]
   }
+]
+
+const AGRUPAR = (...indices) => indices.flatMap((i) => AREAS_ORIGINAIS[i].itens)
+
+function unicos(itens) {
+  const chaves = new Set()
+  return itens.filter((item) => {
+    const chave = item.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR').replace(/[^a-z0-9]+/g, ' ').trim()
+    if (chaves.has(chave)) return false
+    chaves.add(chave)
+    return true
+  })
+}
+
+export const AREAS = [
+  {
+    nome: 'Ímã Growth — Marketing e crescimento',
+    resumo: 'Estratégia, mídia, conteúdo e aquisição para atrair clientes e apoiar o crescimento do negócio.',
+    termos: ['marketing', 'crescimento', 'anúncios', 'mídia', 'social media', 'vendas', 'leads', 'google'],
+    itens: unicos([
+      ...AGRUPAR(0, 1, 2, 5, 8),
+      'Marketing Digital', 'Tráfego Pago', 'Gestão de Redes Sociais', 'Social Media', 'Marketing de Influência',
+      'Inbound Marketing', 'Outbound Marketing', 'Growth Marketing', 'Funis de Vendas', 'Geração de Leads',
+      'SEO Local', 'Google Business Profile', 'Copywriting', 'Marketing B2B e B2C', 'Planejamento Estratégico',
+      'Gestão de Campanhas', 'Análise de Mercado', 'Inteligência Competitiva', 'Marketing de Conteúdo',
+      'Gestão de Reputação Digital', 'Estratégia de Marca', 'Pesquisa de Palavras-chave',
+    ]),
+  },
+  {
+    nome: 'Ímã Creative — Design e comunicação',
+    resumo: 'Marcas, interfaces e conteúdo visual com intenção, consistência e clareza.',
+    termos: ['design', 'branding', 'marca', 'identidade visual', 'criativos', 'vídeo', 'conteúdo', 'ux', 'ui'],
+    itens: unicos([
+      ...AGRUPAR(6, 7),
+      'Branding', 'Rebranding', 'Naming', 'Identidade Visual', 'Criação de Logotipos', 'Brandbook',
+      'Direção de Arte', 'Direção Criativa', 'Design Gráfico', 'Design Editorial', 'Design de Embalagens',
+      'Comunicação Visual', 'Design Publicitário', 'Design para Redes Sociais', 'Apresentações Corporativas',
+      'Papelaria Empresarial', 'Produção Audiovisual', 'Motion Design', 'UX/UI Design', 'Product Design',
+      'UX Research', 'Prototipação', 'Prototipação no Figma', 'Design System', 'Design de Interfaces', 'Acessibilidade Digital',
+      'Edição de Vídeos', 'Fotografia de Produtos', 'Ilustração',
+    ]),
+  },
+  {
+    nome: 'Ímã Development — Engenharia e produtos digitais',
+    resumo: 'Sites, aplicativos, sistemas e integrações construídos para resolver necessidades reais.',
+    termos: ['software', 'desenvolvimento', 'programação', 'site', 'aplicativo', 'sistema', 'saas', 'produto digital'],
+    itens: unicos([
+      ...AGRUPAR(3).filter((item) => !['UX/UI Design', 'Prototipação no Figma'].includes(item)),
+      'Desenvolvimento de Sites Institucionais', 'Landing Pages', 'Portais Corporativos', 'Aplicações Web',
+      'Desenvolvimento Front-end', 'Desenvolvimento Back-end', 'Desenvolvimento Full Stack',
+      'Desenvolvimento de Aplicativos Android', 'Desenvolvimento de Aplicativos iOS', 'Aplicativos Multiplataforma',
+      'Desenvolvimento Flutter', 'Desenvolvimento React Native', 'Publicação na Google Play',
+      'Publicação na App Store', 'Desenvolvimento de Sistemas Personalizados', 'Plataformas SaaS', 'Sistemas ERP',
+      'Sistemas CRM', 'Sistemas Financeiros', 'Sistemas de Gestão Empresarial', 'Sistemas de Estoque',
+      'Sistemas Educacionais', 'Sistemas de Atendimento', 'Sistemas de Chamados', 'Sistemas de Agendamento',
+      'Sistemas de Logística', 'Sistemas para Condomínios', 'Sistemas para Clínicas', 'Desenvolvimento de Marketplaces',
+      'Desenvolvimento de E-commerce', 'Integração com Meios de Pagamento', 'Integração PIX', 'Desenvolvimento de APIs REST',
+      'Desenvolvimento de APIs GraphQL', 'Arquitetura de Software',
+      'Modernização de Sistemas Legados', 'Desenvolvimento de MVP', 'Engenharia de Requisitos',
+      'Documentação Técnica', 'Quality Assurance', 'Testes Automatizados', 'Testes de Integração', 'Testes End-to-end',
+    ]),
+  },
+  {
+    nome: 'Ímã Intelligence — Inteligência artificial e dados',
+    resumo: 'Automação, IA e dados aplicados a tarefas e decisões do dia a dia.',
+    termos: ['inteligência artificial', 'ia', 'chatbot', 'automação', 'dados', 'analytics', 'bi', 'dashboard'],
+    itens: unicos([
+      ...AGRUPAR(4, 9),
+      'Desenvolvimento de Agentes de IA', 'Assistentes Virtuais', 'Chatbots Inteligentes', 'Automação de WhatsApp',
+      'Automação com Make', 'Automação de Processos Empresariais', 'Automação Financeira',
+      'Integração de Inteligência Artificial', 'Integração com Modelos de Linguagem', 'Sistemas RAG',
+      'Processamento Inteligente de Documentos', 'Visão Computacional', 'Classificação Automática de Informações',
+      'Business Intelligence', 'Power BI', 'Looker Studio', 'Engenharia de Dados', 'Dashboards Corporativos',
+      'Modelagem de Dados', 'Relatórios Automatizados', 'Análise de Indicadores', 'Consultoria em Inteligência Artificial',
+    ]),
+  },
+  {
+    nome: 'Ímã Technology — Infraestrutura, segurança e sustentação',
+    resumo: 'Infraestrutura e suporte para manter sistemas, ambientes e equipes funcionando.',
+    termos: ['tecnologia', 'ti', 'infraestrutura', 'segurança', 'cibersegurança', 'suporte', 'cloud', 'nuvem', 'manutenção'],
+    itens: unicos([
+      'Consultoria de TI', 'Suporte Técnico Remoto', 'Help Desk', 'Service Desk', 'Suporte N1 e N2',
+      'Terceirização de TI', 'Gestão de Ativos', 'Inventário Tecnológico', 'Administração de Servidores',
+      'Administração Linux', 'Administração Windows Server', 'Active Directory', 'Microsoft 365', 'Google Workspace',
+      'Redes Corporativas', 'Cloud Computing', 'AWS', 'Microsoft Azure', 'Google Cloud', 'DevOps', 'DevSecOps',
+      'Docker', 'Kubernetes', 'Terraform', 'Pipelines CI/CD', 'Observabilidade', 'Monitoramento de Infraestrutura',
+      'Gestão de Bancos de Dados', 'Hospedagem de Aplicações', 'Gestão de Domínios', 'Certificados SSL/TLS',
+      'Backup e Recuperação', 'Cibersegurança', 'Segurança de Aplicações', 'Segurança de APIs', 'Segurança em Nuvem',
+      'Gestão de Vulnerabilidades', 'Pentest Autorizado', 'Configuração de Firewall', 'Configuração de VPN',
+      'Gestão de Identidades e Acessos', 'Implantação de SIEM', 'Implantação de Wazuh', 'Consultoria SOC',
+      'Segurança de Endpoints', 'Apoio Técnico à LGPD', 'Manutenção de Aplicativos Android e iOS',
+      'Manutenção de Sistemas', 'Manutenção de Plataformas SaaS', 'Correção de Bugs', 'Refatoração de Código',
+      'Atualização de Dependências', 'Atualizações de Segurança', 'Manutenção Preventiva', 'Manutenção Corretiva',
+      'Manutenção Evolutiva', 'Sustentação de Software', 'Suporte Pós-publicação', 'Planos Mensais de Manutenção',
+    ]),
+  },
 ]

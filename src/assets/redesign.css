@@ -1,0 +1,78 @@
+/* Visual identity outside the preserved service catalog. */
+.hero{min-height:min(100svh,920px);background:#11163d;align-items:center;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 78% 56%,#1c30c55e,transparent 38%),linear-gradient(115deg,#11163d 0 45%,#10194f 100%);z-index:-1}
+.hero-texto{padding-top:160px;padding-bottom:76px;max-width:1440px;pointer-events:none}
+.hero-kicker{display:block;margin-bottom:20px;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:#e9edff}
+.hero h1{position:relative;z-index:2;width:120%;max-width:none;font-size:clamp(3.1rem,6.4vw,6.8rem);font-weight:850;letter-spacing:-.045em;line-height:.91;text-transform:uppercase;transform:scaleX(.84);transform-origin:left center}
+.hero-linha{display:block;white-space:nowrap}.hero-transforma{display:block;margin-top:.06em;transform:skew(-5deg);width:max-content;max-width:100%;padding:.025em .13em .08em;background:#f0392d;color:#fff;white-space:nowrap}
+.hero-transforma .palavra{display:block;transform:skew(5deg)}
+.hero-sub{position:relative;z-index:2;max-width:43ch;margin-top:22px;font-size:clamp(1rem,1.35vw,1.15rem);color:#e1e5f5}
+.hero-acoes{position:relative;z-index:2;margin-top:28px;gap:12px}
+.hero-acoes .botao{min-height:48px;padding-inline:23px;gap:10px}
+.hero-secundario{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1px solid #ffffffa8;border-radius:999px;color:#fff;text-decoration:none;font-weight:600;transition:background .2s,color .2s}
+.hero-secundario:hover{background:#fff;color:#11163d}
+.hero-ima{position:absolute;z-index:1;width:clamp(230px,31vw,440px);right:clamp(7%,calc((100vw - 1300px)/2),15%);top:50%;transform:translateY(-42%) rotate(4deg);pointer-events:none;filter:drop-shadow(0 22px 35px #03082677)}
+.hero .campo{z-index:0;opacity:.65}
+.topo-wrap:not(.rolado){background:linear-gradient(180deg,#0a103a99,transparent)}
+.topo{max-width:1440px}.topo .botao-pequeno{font-weight:700}.menu{gap:clamp(15px,2.2vw,30px);font-size:.9rem}.menu a{white-space:nowrap}
+.redesign-planos .pacotes{max-width:1440px;padding:clamp(68px,8vw,110px) clamp(22px,5.3vw,86px) 32px}
+.redesign-planos .pacotes-cabeca{grid-template-columns:1fr 1fr;align-items:end;margin-bottom:34px}
+.redesign-planos .pacotes-cabeca h2{max-width:12ch;text-transform:uppercase;font-size:clamp(2.5rem,4.8vw,4rem)}
+.redesign-planos .pacotes-cabeca>p{max-width:54ch;color:#3e4564}
+.redesign-planos .pacotes-grade{gap:12px}
+.redesign-planos .pacote{border:1px solid #dce0e8;border-radius:10px;box-shadow:none;background:#fff;padding:clamp(24px,3vw,38px)}
+.redesign-planos .pacote-destaque{background:#11163d;color:#fff;border-color:#11163d}
+.redesign-planos .pacote-para{color:inherit;opacity:.8}
+.redesign-planos .pacote-destaque li::marker{color:#f0392d}
+.planos-tecnologia{max-width:1268px;margin:16px auto 0;padding:clamp(28px,4vw,54px);background:#f0f2f7;border:1px solid #e0e3eb;border-radius:10px;display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center}
+.planos-tecnologia h2{max-width:15ch;font-size:clamp(1.8rem,3.5vw,3rem);line-height:1;text-transform:uppercase;color:#11163d}
+.planos-tecnologia>div:first-child>p:last-child{margin-top:16px;max-width:44ch;font-size:.95rem;color:#4c526d}
+.planos-tabs{display:flex;gap:8px;border-bottom:1px solid #cfd4df;margin-bottom:12px}
+.planos-tabs button{flex:1;border:0;border-bottom:3px solid transparent;background:transparent;padding:12px 8px;font:inherit;font-size:.88rem;font-weight:700;color:#555b74;cursor:pointer}
+.planos-tabs button[aria-selected="true"]{color:#11163d;border-color:#f0392d}
+.planos-tabs button:focus-visible{outline:3px solid #f0392d;outline-offset:2px}
+.plano-painel{padding:20px 22px;background:#fff;border:1px solid #dce0e8;border-radius:8px}
+.plano-painel>span{font-size:.68rem;letter-spacing:.1em;font-weight:700;color:#c92a1e}
+.plano-painel h3{margin-top:14px;font-size:1.45rem;color:#11163d}
+.plano-painel p{margin-top:8px;min-height:2.8em;font-size:.9rem;color:#555b74}
+.plano-painel a{display:flex;justify-content:space-between;gap:8px;margin-top:15px;font-weight:700;font-size:.82rem;text-decoration:none;border-top:1px solid #e0e3eb;padding-top:12px}
+.plano-painel a:hover{color:#1c30c5}
+.redesign-diagnostico{background:#11163d;padding:clamp(45px,7vw,85px) 0}
+.redesign-diagnostico .quiz-faixa{max-width:none;margin:0;background:#11163d;padding:0 clamp(22px,5.3vw,86px)}
+.redesign-diagnostico .quiz{max-width:1268px;margin:auto;color:#11163d}
+.redesign-diagnostico .quiz-texto h2{text-transform:uppercase;color:#fff;font-size:clamp(2.2rem,4.7vw,4rem)}
+.redesign-diagnostico .quiz-texto>p{color:#d6dbef}
+.faq{max-width:1440px}
+.faq h2,.contato h2{text-transform:uppercase;font-size:clamp(2.35rem,4.7vw,4rem);letter-spacing:-.04em}
+.faq-lista details{border-color:#cfd4df}
+.faq-lista summary{font-size:1rem}
+.contato{max-width:1440px;background:#fff;border:1px solid #dfe3eb;border-radius:12px;margin:40px auto 90px;padding:clamp(30px,5vw,70px);grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,90px)}
+.contato-texto>p{max-width:42ch;margin-top:20px;color:#454c69}
+.contato .form{gap:12px}
+.contato .form input,.contato .form select,.contato .form textarea{border-radius:7px;border-color:#d7dbe5;background:#fbfcfe}
+.contato .form input:focus,.contato .form select:focus,.contato .form textarea:focus{border-color:#1c30c5;box-shadow:0 0 0 3px #1c30c51b}
+.contato .form select:disabled{color:#636b82;background:#eef0f5;cursor:not-allowed;opacity:1}
+.contato .form>button{justify-self:stretch}
+.rodape{max-width:none;padding:50px max(22px,calc((100vw - 1268px)/2)) 18px;background:#11163d;color:#fff}
+.rodape-corpo{max-width:1268px;margin:0 auto 36px;display:grid;grid-template-columns:1.4fr .8fr 1.3fr .9fr;gap:30px;align-items:start}
+.rodape-identidade>p{margin-top:12px;color:#d6dbef;font-size:.83rem;max-width:28ch}
+.rodape-marca{font-size:2rem;color:#fff}.rodape-coluna{display:flex;flex-direction:column;align-items:flex-start;gap:8px;font-size:.82rem;color:#d6dbef}
+.rodape-coluna h2{margin-bottom:4px;font-family:var(--f-texto);font-size:.9rem;color:#fff;line-height:1.2}
+.rodape-coluna a{color:inherit;text-decoration:none}.rodape-coluna a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.rodape-redes{margin-top:18px}
+.rodape-base{max-width:1268px;margin:auto;border-top:1px solid #ffffff38;padding-top:16px;color:#cbd0e3}
+@media(max-width:900px){.hero{min-height:780px;align-items:flex-start}.hero-texto{padding-top:154px}.hero h1{width:124%;font-size:clamp(3rem,8.2vw,5rem);transform:scaleX(.78)}.hero-ima{width:clamp(170px,26vw,215px);right:5%;top:auto;bottom:28px;transform:rotate(3deg)}.hero-sub{max-width:45ch}.redesign-planos .pacotes-cabeca{grid-template-columns:1fr}.planos-tecnologia{grid-template-columns:1fr}.contato{margin-inline:22px}.rodape-corpo{grid-template-columns:1.2fr 1fr 1fr}.rodape-identidade{grid-column:span 3}}
+@media(max-width:600px){.hero{min-height:800px;min-height:92svh}.hero-texto{padding:136px 22px 300px}.hero-kicker{font-size:.64rem;letter-spacing:.07em}.hero h1{width:128%;font-size:clamp(2.65rem,11.5vw,4.1rem);transform:scaleX(.76)}.hero-transforma{max-width:none}.hero-sub{font-size:1rem;max-width:36ch;margin-top:20px}.hero-acoes{display:grid;grid-template-columns:1fr;gap:10px;margin-top:22px;max-width:350px}.hero-acoes .botao,.hero-secundario{width:100%;min-height:46px}.hero-ima{width:220px;right:calc(50% - 110px);bottom:22px}.topo{padding:16px 18px;gap:10px}.topo .botao-pequeno{font-size:.78rem;min-height:38px;padding-inline:13px}.marca{font-size:1.35rem}.marca-icone{width:24px;height:24px}.planos-tecnologia{margin-inline:22px;padding:23px}.redesign-diagnostico .quiz-faixa{padding-inline:20px}.redesign-diagnostico .quiz-caixa{padding:22px 18px}.contato{margin:25px 16px 65px;padding:24px 18px;grid-template-columns:1fr}.rodape{padding-inline:22px}.rodape-corpo{grid-template-columns:1fr 1fr;gap:22px 14px}.rodape-identidade{grid-column:span 2}.rodape-coluna{font-size:.74rem}.rodape-coluna:last-child{grid-column:span 2}.faq{padding-inline:22px}}
+@media(prefers-reduced-motion:reduce){.hero-secundario{transition:none}}
+
+@media(max-width:600px){
+  #processo-titulo{max-width:100%;font-size:clamp(1.8rem,7.5vw,2.4rem)}
+  .planos-tecnologia>div:first-child{min-width:0}
+  .planos-tecnologia h2{max-width:100%;font-size:clamp(1.45rem,7vw,1.8rem);overflow-wrap:anywhere}
+}
+
+/* Keep anchor navigation clear of the fixed header. */
+main section[id] { scroll-margin-top: 88px; }
+@media (max-width: 600px) {
+  main section[id] { scroll-margin-top: 72px; }
+}

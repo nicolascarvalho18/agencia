@@ -4,9 +4,9 @@ import LogoIma from './LogoIma.vue'
 
 const links = [
   { href: '#servicos', texto: 'Serviços' },
-  { href: '#pacotes', texto: 'Pacotes' },
-  { href: '#diagnostico', texto: 'Diagnóstico' },
-  { href: '#processo', texto: 'Como funciona' },
+  { href: '#solucoes', texto: 'Soluções' },
+  { href: '#sobre', texto: 'Sobre' },
+  { href: '#processo', texto: 'Processo' },
   { href: '#perguntas', texto: 'Dúvidas' },
   { href: '#contato', texto: 'Contato' }
 ]
@@ -32,6 +32,23 @@ function aoTeclar(e) {
   if (e.key === 'Escape' && menuAberto.value) {
     menuAberto.value = false
     botaoRef.value?.focus()
+    return
+  }
+  if (e.key === 'Tab' && menuAberto.value) {
+    const linksMenu = [...(menuRef.value?.querySelectorAll('a') || [])]
+    const primeiro = linksMenu[0]
+    const ultimo = linksMenu[linksMenu.length - 1]
+    const ativo = document.activeElement
+    if (e.shiftKey && ativo === primeiro) {
+      e.preventDefault()
+      botaoRef.value?.focus({ preventScroll: true })
+    } else if (e.shiftKey && ativo === botaoRef.value) {
+      e.preventDefault()
+      ultimo?.focus({ preventScroll: true })
+    } else if (!e.shiftKey && ativo === ultimo) {
+      e.preventDefault()
+      botaoRef.value?.focus({ preventScroll: true })
+    }
   }
 }
 
@@ -52,13 +69,14 @@ onMounted(() => {
   aoRolar()
   window.addEventListener('scroll', aoRolar, { passive: true })
   window.addEventListener('resize', aoRedimensionar)
-  document.addEventListener('keydown', aoTeclar)
+  window.addEventListener('keydown', aoTeclar, true)
 })
 
 onBeforeUnmount(() => {
+  document.body.classList.remove('menu-aberto')
   window.removeEventListener('scroll', aoRolar)
   window.removeEventListener('resize', aoRedimensionar)
-  document.removeEventListener('keydown', aoTeclar)
+  window.removeEventListener('keydown', aoTeclar, true)
 })
 </script>
 
@@ -72,10 +90,11 @@ onBeforeUnmount(() => {
       <nav class="menu" aria-label="Principal">
         <a v-for="l in links" :key="l.href" :href="l.href">{{ l.texto }}</a>
       </nav>
-      <a class="botao botao-pequeno" href="#contato">Análise grátis</a>
+      <a class="botao botao-pequeno" href="#contato">Pedir orçamento</a>
       <button
         ref="botaoRef"
         class="menu-botao"
+        id="menu-botao"
         type="button"
         aria-controls="menu-movel"
         :aria-expanded="menuAberto ? 'true' : 'false'"
@@ -88,7 +107,7 @@ onBeforeUnmount(() => {
   </div>
 
   <div v-show="menuAberto" id="menu-movel" ref="menuRef" class="menu-movel">
-    <nav aria-label="Menu">
+    <nav aria-label="Menu" aria-labelledby="menu-botao">
       <a
         v-for="(l, i) in links"
         :key="l.href"

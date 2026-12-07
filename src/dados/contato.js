@@ -5,7 +5,7 @@ export const CONTATO = {
   email: 'vemproima@outlook.com'
 }
 
-export const MENSAGEM_PADRAO = 'Olá! Vim pelo site da Ímã e quero saber mais sobre os serviços.'
+export const MENSAGEM_PADRAO = 'Olá! Vim pelo site da Ímã e quero conversar sobre um projeto de marketing, design ou tecnologia.'
 
 export const WHATSAPP = '55' + CONTATO.telefone.replace(/\D/g, '')
 

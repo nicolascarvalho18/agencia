@@ -1,0 +1,4 @@
+# Direção visual
+Paleta proposta: azul #1C30C5, azul profundo #11163D, vermelho #F0392D, off-white #F3F4F8, branco #FFFFFF. Manter tokens oficiais existentes quando divergirem.
+Tipografia: Funnel Sans para corpo; Funnel Display existente ou Barlow Condensed 700/800 para reproduzir os títulos condensados da referência (escolha proposta, fonte exata do mockup não identificável). Não alterar fontes do catálogo.
+Grid 12 colunas, container 1280–1440px, margens fluidas, espaçamento vertical 64–112px desktop e 40–64px mobile. Títulos hero clamp(3rem,6vw,7rem), corpo 16–18px, títulos de seção 36–64px. Botões arredondados, vermelho primário, branco contornado secundário. Cards com raios discretos 8–12px, sem sombras pesadas. Linhas finas e motivos magnéticos. Usar composição editorial e contraste; evitar gradientes genéricos e excesso de ícones.

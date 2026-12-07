@@ -1,8 +1,7 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 
-const titulo = 'Marketing que puxa cliente pra perto.'
-const palavras = titulo.split(' ')
+const titulo = 'Criatividade que atrai. Tecnologia que transforma.'
 
 const heroRef = ref(null)
 const canvasRef = ref(null)
@@ -121,7 +120,7 @@ onMounted(() => {
       }
     }
 
-    ctx.fillStyle = '#EF3B2D'
+    ctx.fillStyle = '#F0392D'
     ctx.beginPath(); ctx.arc(nx, ny, 7, 0, Math.PI * 2); ctx.fill()
     ctx.fillStyle = '#FFFFFF'
     ctx.beginPath(); ctx.arc(sx, sy, 7, 0, Math.PI * 2); ctx.fill()
@@ -208,21 +207,25 @@ onBeforeUnmount(() => pararTudo())
 <template>
   <section id="inicio" ref="heroRef" class="hero">
     <canvas ref="canvasRef" class="campo" aria-hidden="true"></canvas>
+    <svg class="hero-ima" viewBox="0 0 240 220" aria-hidden="true">
+      <defs><linearGradient id="ima-metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".42" stop-color="#8fbaff"/><stop offset=".72" stop-color="#2868ff"/><stop offset="1" stop-color="#1230b2"/></linearGradient><filter id="ima-shadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="2" dy="12" stdDeviation="9" flood-color="#050b45" flood-opacity=".6"/></filter></defs>
+      <g filter="url(#ima-shadow)" transform="rotate(-12 120 110)"><path d="M48 26h55v72c0 23 34 23 34 0V26h55v75c0 48-29 77-72 77s-72-29-72-77V26Z" fill="url(#ima-metal)" stroke="#d9e8ff" stroke-width="2"/><path d="M48 26h55v29H48z" fill="#f0392d"/><path d="M137 26h55v29h-55z" fill="#f7f8ff"/><path d="M69 62v37c0 30 15 48 42 54" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/></g>
+    </svg>
     <div class="hero-texto">
+      <p class="hero-kicker">Agência de marketing, design e tecnologia</p>
       <h1 :aria-label="titulo">
-        <template v-for="(p, i) in palavras" :key="i">
-          <span class="palavra" aria-hidden="true"><span :style="{ '--i': i }">{{ p }}</span></span>{{ i < palavras.length - 1 ? ' ' : '' }}
-        </template>
+        <span class="hero-linha">Criatividade</span>
+        <span class="hero-linha">que atrai.</span>
+        <span class="hero-linha">Tecnologia que</span>
+        <span class="hero-transforma"><span class="palavra">transforma.</span></span>
       </h1>
       <p class="hero-sub">
-        Agência de marketing digital para negócios que querem vender mais pelo WhatsApp.
-        A Ímã cuida dos anúncios, das redes sociais, do site e do atendimento automático.
+        Estratégia, design e engenharia de software. Construímos marcas, produtos digitais e soluções para o seu negócio.
       </p>
       <div class="hero-acoes">
-        <a class="botao botao-polo" href="#contato">Quero uma análise gratuita</a>
-        <a class="link-claro" href="#diagnostico">Descobrir o que meu negócio precisa</a>
+        <a class="botao botao-polo" href="#contato">Pedir orçamento <span aria-hidden="true">↗</span></a>
+        <a class="hero-secundario" href="#solucoes">Conhecer nossas soluções</a>
       </div>
-      <p class="hero-garantia">Sem custo e sem compromisso.</p>
     </div>
   </section>
 </template>

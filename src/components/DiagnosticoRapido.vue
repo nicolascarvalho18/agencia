@@ -4,7 +4,7 @@ import { DIAGNOSTICO } from '../dados/conteudo.js'
 import { linkWhats } from '../dados/contato.js'
 import { REDUZIR } from '../dados/movimento.js'
 
-const { perguntas, areasPorObjetivo, areaPorNegocio, pacotePorMomento } = DIAGNOSTICO
+const { perguntas, areasPorObjetivo, areaPorNegocio } = DIAGNOSTICO
 
 const passo = ref(0)          // 0, 1, 2 = perguntas; 3 = resultado
 const respostas = reactive({})
@@ -16,22 +16,27 @@ const pergunta = computed(() => perguntas[passo.value])
 
 const resultado = computed(() => {
   if (!terminou.value) return null
-  const [pacote, motivo] = pacotePorMomento[respostas.momento]
-  const areas = []
-  for (const a of [...areasPorObjetivo[respostas.objetivo], areaPorNegocio[respostas.negocio]]) {
-    if (!areas.includes(a)) areas.push(a)
+  const frentesPorMomento = {
+    ideia: ['Ímã Creative — Design e comunicação', 'Ímã Development — Engenharia e produtos digitais'],
+    inicio: ['Ímã Creative — Design e comunicação', 'Ímã Development — Engenharia e produtos digitais'],
+    evolucao: ['Ímã Growth — Marketing e crescimento', 'Ímã Intelligence — Inteligência artificial e dados'],
+    escala: ['Ímã Intelligence — Inteligência artificial e dados', 'Ímã Technology — Infraestrutura, segurança e sustentação']
   }
-  if (areas.length < 3) areas.push('Estratégia e consultoria')
+  const areas = [...new Set([
+    ...areasPorObjetivo[respostas.objetivo],
+    areaPorNegocio[respostas.negocio],
+    ...frentesPorMomento[respostas.momento]
+  ])].slice(0, 3)
 
   const mensagem =
     'Olá! Fiz o diagnóstico no site da Ímã.\n' +
     'Negócio: ' + textos.negocio + '\n' +
     'Momento: ' + textos.momento + '\n' +
     'Objetivo: ' + textos.objetivo + '\n' +
-    'Pacote recomendado: ' + pacote + '\n' +
-    'Quero conversar sobre isso.'
+    'Frentes para conversar: ' + areas.join(', ') + '\n' +
+    'Quero entender o escopo e os próximos passos.'
 
-  return { pacote, motivo, areas: areas.slice(0, 3), link: linkWhats(mensagem) }
+  return { areas, motivo: 'Estas frentes são um ponto de partida. O escopo depende do contexto e do que a empresa precisa resolver.', link: linkWhats(mensagem) }
 })
 
 function escolher(campo, valor, texto) {
@@ -61,7 +66,7 @@ function refazer() {
     <div class="quiz">
       <div class="quiz-texto">
         <h2 id="titulo-quiz">Descubra o que o seu negócio precisa</h2>
-        <p>Três perguntas rápidas e você vê qual pacote e quais serviços fazem mais sentido agora.</p>
+        <p>Três perguntas para organizar seu contexto e indicar frentes que podem fazer sentido para a conversa.</p>
       </div>
 
       <div ref="caixaRef" class="quiz-caixa">
@@ -93,15 +98,15 @@ function refazer() {
 
         <div v-else key="resultado" class="q-resultado" :class="{ entra: !REDUZIR }" aria-live="polite">
           <p class="q-contagem">Seu diagnóstico</p>
-          <h3>Pacote recomendado: <span class="q-pacote">{{ resultado.pacote }}</span></h3>
+          <h3>Frentes para conversar</h3>
           <p class="q-motivo">{{ resultado.motivo }}</p>
-          <p class="q-rotulo">Áreas para começar</p>
+          <p class="q-rotulo">Áreas relacionadas ao seu objetivo</p>
           <ul class="q-frentes">
             <li v-for="a in resultado.areas" :key="a">{{ a }}</li>
           </ul>
           <div class="q-acoes">
             <a class="botao botao-polo q-enviar" :href="resultado.link" target="_blank" rel="noopener">
-              Enviar meu diagnóstico no WhatsApp
+              Enviar meu contexto no WhatsApp
             </a>
             <button type="button" class="q-refazer" @click="refazer">Refazer</button>
           </div>
