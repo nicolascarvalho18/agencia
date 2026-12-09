@@ -44,20 +44,22 @@ const html = `<!doctype html>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Catálogo de serviços de marketing, design e tecnologia | Ímã</title>
   <meta name="description" content="Explore os 274 serviços da Ímã em marketing e crescimento, design e comunicação, desenvolvimento, inteligência artificial, dados e tecnologia.">
-  <link rel="canonical" href="https://www.vemproima.com.br/servicos/">
+  <link rel="canonical" href="https://vemproima.com.br/servicos/">
   <meta name="theme-color" content="#11163D"><meta property="og:type" content="website">
   <meta property="og:title" content="Catálogo de serviços de marketing, design e tecnologia | Ímã">
   <meta property="og:description" content="Conheça os serviços da Ímã agrupados em cinco frentes de marketing, design e tecnologia.">
-  <meta property="og:url" content="https://www.vemproima.com.br/servicos/">
+  <meta property="og:url" content="https://vemproima.com.br/servicos/">
+  <meta property="og:image" content="https://vemproima.com.br/og-ima.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ímã — marketing, design e tecnologia para empresas de São Vicente, Santos, Baixada Santista e São Paulo">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Catálogo de serviços de marketing, design e tecnologia | Ímã"><meta name="twitter:description" content="Explore os 274 serviços da Ímã em cinco frentes de marketing, design e tecnologia."><meta name="twitter:image" content="https://vemproima.com.br/og-ima.png">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    name: 'Catálogo de serviços de marketing, design e tecnologia da Ímã',
-    url: 'https://www.vemproima.com.br/servicos/',
-    inLanguage: 'pt-BR',
-    isPartOf: { '@type': 'WebSite', name: 'Ímã', url: 'https://www.vemproima.com.br/' },
-    mainEntity: { '@type': 'ItemList', numberOfItems: AREAS.reduce((sum, area) => sum + area.itens.length, 0), itemListElement: AREAS.map((area, index) => ({ '@type': 'ListItem', position: index + 1, name: area.nome })) },
+    '@graph': [
+      { '@type': 'Organization', '@id': 'https://vemproima.com.br/#organizacao', name: 'Ímã', url: 'https://vemproima.com.br/', email: 'vemproima@outlook.com', telephone: '+55-13-99203-1075', sameAs: ['https://www.instagram.com/vemproima/'] },
+      { '@type': 'WebSite', '@id': 'https://vemproima.com.br/#website', url: 'https://vemproima.com.br/', name: 'Ímã | Marketing, design e tecnologia', inLanguage: 'pt-BR', publisher: { '@id': 'https://vemproima.com.br/#organizacao' } },
+      { '@type': 'CollectionPage', '@id': 'https://vemproima.com.br/servicos/#pagina', name: 'Catálogo de serviços de marketing, design e tecnologia da Ímã', url: 'https://vemproima.com.br/servicos/', description: 'Explore os 274 serviços da Ímã em marketing, design, desenvolvimento, inteligência artificial, dados e tecnologia.', inLanguage: 'pt-BR', isPartOf: { '@id': 'https://vemproima.com.br/#website' }, publisher: { '@id': 'https://vemproima.com.br/#organizacao' }, breadcrumb: { '@id': 'https://vemproima.com.br/servicos/#breadcrumb' }, mainEntity: { '@type': 'ItemList', numberOfItems: AREAS.reduce((sum, area) => sum + area.itens.length, 0), itemListElement: AREAS.flatMap((area) => area.itens).map((name, index) => ({ '@type': 'ListItem', position: index + 1, name })) } },
+      { '@type': 'BreadcrumbList', '@id': 'https://vemproima.com.br/servicos/#breadcrumb', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Início', item: 'https://vemproima.com.br/' }, { '@type': 'ListItem', position: 2, name: 'Serviços', item: 'https://vemproima.com.br/servicos/' }] },
+    ],
   })}</script>
   <style>
     :root{color-scheme:light;--ink:#101638;--blue:#172cba;--red:#f5332d;--paper:#f3f5f9}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit}header,main,footer{width:min(1080px,calc(100% - 40px));margin:auto}header{padding:24px 0;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:700}header a{text-decoration:none}.brand{font-size:24px}main{padding:56px 0 72px}.eyebrow{color:var(--blue);font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}h1,h2{line-height:1.08;letter-spacing:-.035em}h1{max-width:900px;font-size:clamp(42px,8vw,78px);margin:16px 0 24px}h2{font-size:clamp(28px,4vw,44px);margin:0 0 18px}.lead{font-size:clamp(19px,2.5vw,24px);max-width:850px}.intro{max-width:850px}.jump{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0}.jump a{padding:10px 15px;border:1px solid #c9d0e3;border-radius:999px;background:#fff;text-decoration:none;font-size:14px;font-weight:700}.panel{margin-top:28px;padding:clamp(24px,5vw,44px);border:1px solid #dce1ed;border-radius:24px;background:#fff}.related{font-size:15px;font-weight:700}.related a{color:var(--blue)}.service-list{columns:2;column-gap:42px;padding-left:22px}.service-list li{break-inside:avoid;margin:5px 0;font-size:16px}footer{padding:26px 0 48px;border-top:1px solid #dce1ed;font-size:14px}@media(max-width:640px){header,main,footer{width:min(100% - 32px,1080px)}main{padding-top:30px}.service-list{columns:1}}
@@ -76,3 +78,4 @@ ${sections}
 await mkdir(outputDir, { recursive: true })
 await writeFile(outputFile, html)
 console.log(`Generated ${outputFile}: ${AREAS.reduce((sum, area) => sum + area.itens.length, 0)} services`)
+
