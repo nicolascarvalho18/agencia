@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Ímã — marketing, design e tecnologia</title>
+  <desc id="desc">Cartão azul-marinho da Ímã com detalhes azul e vermelho e o endereço vemproima.com.br.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111a52"/><stop offset="1" stop-color="#070c2c"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#285dff" stop-opacity=".55"/><stop offset="1" stop-color="#285dff" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#91a8ff" stroke-opacity=".09"/></pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <ellipse cx="1000" cy="165" rx="420" ry="340" fill="url(#glow)"/>
+  <path d="M0 548 1200 300v330H0Z" fill="#101b6f" opacity=".8"/>
+  <path d="M0 567 1200 315v39L0 606Z" fill="#ef342f"/>
+  <path d="M0 604 1200 352v278H0Z" fill="#102bb1" opacity=".8"/>
+  <g fill="none" stroke="#a7bcff" stroke-opacity=".2"><circle cx="1010" cy="277" r="95"/><circle cx="1010" cy="277" r="140"/><circle cx="1010" cy="277" r="185"/><circle cx="1010" cy="277" r="230"/></g>
+  <path d="m102 88 16-35h21l-16 35Z" fill="#f5332d"/>
+  <text x="152" y="89" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="700">Ímã.</text>
+  <text x="102" y="270" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" letter-spacing="5">MARKETING · DESIGN · TECNOLOGIA</text>
+  <text x="98" y="365" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="67" font-weight="700">Estratégia para sua</text>
+  <text x="98" y="445" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="67" font-weight="700">presença digital.</text>
+  <text x="102" y="530" fill="#d9e2ff" font-family="Arial, Helvetica, sans-serif" font-size="27">São Vicente · Baixada Santista · SP</text>
+  <text x="102" y="594" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700">vemproima.com.br</text>
+</svg>
+

@@ -2,7 +2,7 @@
 
 ## Implementado
 
-- A página inicial declara `pt-BR`, canonical, Open Graph, Twitter Card e dados estruturados `Organization`, `WebSite` e `ProfessionalService`.
+- A página inicial declara `pt-BR`, canonical, Open Graph, Twitter Card e dados estruturados `Organization`, `WebSite` e `WebPage`. Não declara `LocalBusiness`/`ProfessionalService` sem endereço comercial verificado.
 - `public/robots.txt` permite rastreamento e aponta para `public/sitemap.xml`.
 - Há páginas públicas distintas, com canonical, conteúdo visível e dados estruturados `Service`:
   - `/servicos/` — índice HTML estático com os 274 nomes do catálogo, agrupados nas cinco frentes.
@@ -18,11 +18,12 @@
   - `/suporte-tecnico-infraestrutura-baixada-santista/`
 - Os links para essas páginas também estão no rodapé da página inicial.
 - As páginas descrevem atendimento regional/remoto sem afirmar que a Ímã tenha escritório em cada cidade.
-- O título e o texto principal da página inicial priorizam a busca local por agência de marketing digital em Santos, mantendo os demais serviços descritos na página.
+- A página inicial e a página regional priorizam São Vicente, sem deixar de descrever atendimento na Baixada Santista, Santos e São Paulo.
 
 ## Consultas prioritárias
 
-- Agência de marketing digital em Santos / Baixada Santista.
+- Agência de marketing digital em São Vicente / Baixada Santista.
+- Agência de marketing digital e marketing para empresas de Santos.
 - Social media e gestão de redes sociais em Santos.
 - Gestão de tráfego pago, Google Ads e Meta Ads em Santos.
 - SEO local, SEO para Google e Google Maps em Santos.
@@ -44,7 +45,7 @@ Em buscas feitas no Google com localização indicada como São Vicente/Santos, 
 ## Próximos passos fora do repositório
 
 1. Publicar a versão atualizada e confirmar que a página inicial, o catálogo estático e as dez páginas de serviço retornam HTTP 200.
-2. Reenviar `https://www.vemproima.com.br/sitemap.xml` no Google Search Console após a publicação.
+2. Reenviar `https://vemproima.com.br/sitemap.xml` no Google Search Console após a publicação.
 3. Confirmar cobertura e indexação das dez páginas temáticas e do índice `/servicos/` no Search Console e corrigir avisos encontrados.
 4. Se houver perfil elegível no Google Business Profile, validar nome, telefone, área atendida e categorias diretamente na plataforma. Não cadastrar endereço residencial ou escritório inexistente.
 5. Acompanhar consultas, impressões, cliques e contatos recebidos por região e serviço. Atualizar páginas quando houver novos projetos, casos autorizados e informações verificáveis.
@@ -52,3 +53,4 @@ Em buscas feitas no Google com localização indicada como São Vicente/Santos, 
 ## Limites e cuidados
 
 SEO não garante posição específica. A posição depende da consulta, localização, concorrência, qualidade e autoridade do domínio, indexação e experiência da página. Não usar listas artificiais de palavras-chave, páginas duplicadas por município, avaliações fictícias nem marcação de endereço/reviews sem comprovação. A oferta completa de serviços permanece no catálogo existente da página inicial.
+
