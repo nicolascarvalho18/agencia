@@ -29,3 +29,49 @@ test('a CSP de build não contém origens externas ou eval', async () => {
   assert.match(config, /script-src 'self'/)
   assert.doesNotMatch(config, /unsafe-eval|https?:\/\/[^'\s]*/)
 })
+
+test('as cinco páginas locais têm canonical, título próprio e dados estruturados válidos', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const slugs = [
+    'marketing-digital-baixada-santista',
+    'desenvolvimento-de-software-santos',
+    'inteligencia-artificial-sao-paulo',
+    'branding-e-design-santos',
+    'suporte-tecnico-infraestrutura-baixada-santista'
+  ]
+  const titles = []
+
+  for (const slug of slugs) {
+    const html = await readFile(new URL(`../public/${slug}/index.html`, import.meta.url), 'utf8')
+    const title = html.match(/<title>(.*?)<\/title>/)?.[1]
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)">/)?.[1]
+    const jsonLd = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1]
+
+    assert.ok(title, `${slug}: título`)
+    assert.ok(html.includes('<h1>'), `${slug}: heading principal`)
+    assert.ok(html.includes('name="description"'), `${slug}: descrição`)
+    assert.equal(canonical, `https://www.vemproima.com.br/${slug}/`)
+    assert.equal(JSON.parse(jsonLd)['@type'], 'Service')
+    assert.ok(html.includes('wa.me/5513992031075'), `${slug}: contato comercial`)
+    titles.push(title)
+  }
+
+  assert.equal(new Set(titles).size, slugs.length)
+})
+
+test('robots e sitemap listam a página inicial e as cinco páginas locais', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const sitemap = await readFile(new URL('../public/sitemap.xml', import.meta.url), 'utf8')
+  const robots = await readFile(new URL('../public/robots.txt', import.meta.url), 'utf8')
+  const slugs = [
+    'marketing-digital-baixada-santista',
+    'desenvolvimento-de-software-santos',
+    'inteligencia-artificial-sao-paulo',
+    'branding-e-design-santos',
+    'suporte-tecnico-infraestrutura-baixada-santista'
+  ]
+
+  assert.ok(robots.includes('Sitemap: https://www.vemproima.com.br/sitemap.xml'))
+  assert.ok(sitemap.includes('<loc>https://www.vemproima.com.br/</loc>'))
+  for (const slug of slugs) assert.ok(sitemap.includes(`<loc>https://www.vemproima.com.br/${slug}/</loc>`))
+})

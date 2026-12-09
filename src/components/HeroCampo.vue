@@ -220,7 +220,7 @@ onBeforeUnmount(() => pararTudo())
         <span class="hero-transforma"><span class="palavra">transforma.</span></span>
       </h1>
       <p class="hero-sub">
-        Estratégia, design e engenharia de software. Construímos marcas, produtos digitais e soluções para o seu negócio.
+        Marketing digital, design e engenharia de software para empresas em Santos, na Baixada Santista e em São Paulo. Construímos marcas, produtos digitais e soluções para o seu negócio.
       </p>
       <div class="hero-acoes">
         <a class="botao botao-polo" href="#contato">Pedir orçamento <span aria-hidden="true">↗</span></a>

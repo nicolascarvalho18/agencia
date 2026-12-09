@@ -26,6 +26,7 @@ const ano = new Date().getFullYear()
       </div>
       <nav class="rodape-coluna" aria-label="Explorar"><h2>Explorar</h2><a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#solucoes">Soluções</a><a href="#sobre">Sobre</a><a href="#processo">Processo</a></nav>
       <nav class="rodape-coluna" aria-label="Soluções"><h2>Soluções</h2><a v-for="area in AREAS" :key="area.nome" href="#servicos">{{ area.nome }}</a></nav>
+      <nav class="rodape-coluna" aria-label="Serviços por região"><h2>Atendimento</h2><a href="/marketing-digital-baixada-santista/">Marketing digital na Baixada Santista</a><a href="/branding-e-design-santos/">Branding e design em Santos</a><a href="/desenvolvimento-de-software-santos/">Desenvolvimento de software em Santos</a><a href="/inteligencia-artificial-sao-paulo/">Inteligência artificial em São Paulo</a><a href="/suporte-tecnico-infraestrutura-baixada-santista/">Tecnologia e suporte na Baixada Santista</a></nav>
       <div class="rodape-coluna"><h2>Contato</h2><a :href="linkTelefone">{{ CONTATO.telefone }}</a><a :href="linkEmail">{{ CONTATO.email }}</a><span>Baixada Santista / SP</span></div>
     </div>
     <div class="rodape-base">
