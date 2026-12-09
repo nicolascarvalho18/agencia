@@ -30,10 +30,15 @@ test('a CSP de build não contém origens externas ou eval', async () => {
   assert.doesNotMatch(config, /unsafe-eval|https?:\/\/[^'\s]*/)
 })
 
-test('as cinco páginas locais têm canonical, título próprio e dados estruturados válidos', async () => {
+test('as dez páginas de serviço têm canonical, título próprio e dados estruturados válidos', async () => {
   const { readFile } = await import('node:fs/promises')
   const slugs = [
     'marketing-digital-baixada-santista',
+    'social-media-santos',
+    'gestao-trafego-pago-santos',
+    'seo-local-santos',
+    'criacao-de-sites-santos',
+    'automacao-whatsapp-empresas',
     'desenvolvimento-de-software-santos',
     'inteligencia-artificial-sao-paulo',
     'branding-e-design-santos',
@@ -59,12 +64,17 @@ test('as cinco páginas locais têm canonical, título próprio e dados estrutur
   assert.equal(new Set(titles).size, slugs.length)
 })
 
-test('robots e sitemap listam a página inicial e as cinco páginas locais', async () => {
+test('robots e sitemap listam a página inicial e as dez páginas de serviço', async () => {
   const { readFile } = await import('node:fs/promises')
   const sitemap = await readFile(new URL('../public/sitemap.xml', import.meta.url), 'utf8')
   const robots = await readFile(new URL('../public/robots.txt', import.meta.url), 'utf8')
   const slugs = [
     'marketing-digital-baixada-santista',
+    'social-media-santos',
+    'gestao-trafego-pago-santos',
+    'seo-local-santos',
+    'criacao-de-sites-santos',
+    'automacao-whatsapp-empresas',
     'desenvolvimento-de-software-santos',
     'inteligencia-artificial-sao-paulo',
     'branding-e-design-santos',
@@ -73,5 +83,16 @@ test('robots e sitemap listam a página inicial e as cinco páginas locais', asy
 
   assert.ok(robots.includes('Sitemap: https://www.vemproima.com.br/sitemap.xml'))
   assert.ok(sitemap.includes('<loc>https://www.vemproima.com.br/</loc>'))
+  assert.ok(sitemap.includes('<loc>https://www.vemproima.com.br/servicos/</loc>'))
   for (const slug of slugs) assert.ok(sitemap.includes(`<loc>https://www.vemproima.com.br/${slug}/</loc>`))
+})
+
+test('o catálogo HTML indexável inclui os 274 serviços visíveis no catálogo interativo', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const html = await readFile(new URL('../public/servicos/index.html', import.meta.url), 'utf8')
+  const servicos = AREAS.flatMap((area) => area.itens)
+
+  assert.equal(servicos.length, 274)
+  assert.ok(html.includes('<h1>Catálogo de serviços de marketing, design e tecnologia</h1>'))
+  for (const servico of servicos) assert.ok(html.includes(`<li>${servico}</li>`), `serviço ausente do catálogo HTML: ${servico}`)
 })

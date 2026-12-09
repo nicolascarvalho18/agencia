@@ -5,7 +5,13 @@
 - A página inicial declara `pt-BR`, canonical, Open Graph, Twitter Card e dados estruturados `Organization`, `WebSite` e `ProfessionalService`.
 - `public/robots.txt` permite rastreamento e aponta para `public/sitemap.xml`.
 - Há páginas públicas distintas, com canonical, conteúdo visível e dados estruturados `Service`:
+  - `/servicos/` — índice HTML estático com os 274 nomes do catálogo, agrupados nas cinco frentes.
   - `/marketing-digital-baixada-santista/`
+  - `/social-media-santos/`
+  - `/gestao-trafego-pago-santos/`
+  - `/seo-local-santos/`
+  - `/criacao-de-sites-santos/`
+  - `/automacao-whatsapp-empresas/`
   - `/desenvolvimento-de-software-santos/`
   - `/inteligencia-artificial-sao-paulo/`
   - `/branding-e-design-santos/`
@@ -17,7 +23,11 @@
 ## Consultas prioritárias
 
 - Agência de marketing digital em Santos / Baixada Santista.
-- Gestão de tráfego pago e Google Ads em Santos.
+- Social media e gestão de redes sociais em Santos.
+- Gestão de tráfego pago, Google Ads e Meta Ads em Santos.
+- SEO local, SEO para Google e Google Maps em Santos.
+- Criação de sites, lojas virtuais e landing pages em Santos.
+- Automação de WhatsApp, chatbots e atendimento para empresas.
 - SEO local e marketing digital para empresas da Baixada Santista.
 - Desenvolvimento de software, sites e sistemas em Santos.
 - Inteligência artificial e automação para empresas em São Paulo.
@@ -25,7 +35,7 @@
 - Suporte técnico, infraestrutura, segurança e sustentação na Baixada Santista.
 - Branding, design e gestão de redes sociais na Baixada Santista.
 
-As páginas atuais são o início da cobertura para estes grupos. Expandir páginas apenas quando houver conteúdo realmente específico, exemplos de trabalho autorizados e informações úteis que diferenciem a oferta. Não criar uma página rasa para cada palavra ou município.
+As páginas atuais organizam consultas de intenção distinta dentro dos cinco grupos dos 274 serviços. A página inicial mantém o catálogo completo; as páginas de serviço aprofundam famílias de busca e se conectam entre si. Expandir páginas apenas quando houver conteúdo realmente específico, exemplos de trabalho autorizados e informações úteis que diferenciem a oferta. Não criar uma página rasa para cada palavra ou município.
 
 ## Verificação pública inicial — 09/12/2026
 
@@ -33,9 +43,9 @@ Em buscas feitas no Google com localização indicada como São Vicente/Santos, 
 
 ## Próximos passos fora do repositório
 
-1. Publicar a versão aprovada e confirmar que a página inicial e as cinco páginas de serviço retornam HTTP 200.
-2. Verificar `https://www.vemproima.com.br/` no Google Search Console e enviar `https://www.vemproima.com.br/sitemap.xml`.
-3. Confirmar cobertura e indexação das páginas no Search Console e corrigir avisos encontrados.
+1. Publicar a versão atualizada e confirmar que a página inicial, o catálogo estático e as dez páginas de serviço retornam HTTP 200.
+2. Reenviar `https://www.vemproima.com.br/sitemap.xml` no Google Search Console após a publicação.
+3. Confirmar cobertura e indexação das dez páginas temáticas e do índice `/servicos/` no Search Console e corrigir avisos encontrados.
 4. Se houver perfil elegível no Google Business Profile, validar nome, telefone, área atendida e categorias diretamente na plataforma. Não cadastrar endereço residencial ou escritório inexistente.
 5. Acompanhar consultas, impressões, cliques e contatos recebidos por região e serviço. Atualizar páginas quando houver novos projetos, casos autorizados e informações verificáveis.
 
